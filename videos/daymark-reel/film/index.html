@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daymark — Product Launch Reel</title>
+<link rel="icon" href="../assets/brand/daymark.svg" type="image/svg+xml">
+<style>
+  @font-face {
+    font-family: 'Display';
+    src: url(../assets/fonts/display.woff2) format('woff2');
+    font-weight: 100 900;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'UI';
+    src: url(../assets/fonts/ui.woff2) format('woff2');
+    font-weight: 100 900;
+    font-display: block;
+  }
+  :root {
+    --bg: #f7f7f3;
+    --bg-dark: #090b0f;
+    --surface: #ffffff;
+    --surface-muted: #f1f1ec;
+    --surface-dark: #12151c;
+    --surface-dark-2: #181c26;
+    --border: #e3e3dc;
+    --border-dark: #252b3b;
+    --ink: #141619;
+    --ink-2: #525866;
+    --ink-dark: #f4f6fa;
+    --ink-dark-2: #98a2b3;
+    --accent: #059669;
+    --accent-bright: #10b981;
+    --accent-soft: #e6faf2;
+    --accent-soft-dark: rgba(16, 185, 129, 0.16);
+    --amber: #f59e0b;
+    --amber-soft: #fff7e6;
+    --amber-ink: #b45309;
+    --shadow-card: 0 3px 10px rgba(20, 22, 25, 0.05), 0 34px 72px -22px rgba(20, 22, 25, 0.18);
+    --shadow-dark: 0 2px 10px rgba(0, 0, 0, 0.35), 0 40px 80px -24px rgba(0, 0, 0, 0.72);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    transform-origin: 0 0;
+    font-family: 'UI', sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .scene { position: absolute; inset: 0; overflow: hidden; }
+  .abs { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .display {
+    font-family: 'Display', sans-serif;
+    font-weight: 650;
+    letter-spacing: -0.042em;
+    line-height: 0.96;
+    white-space: nowrap;
+  }
+  .line {
+    position: absolute;
+    overflow: hidden;
+    padding: 0.1em 0.05em 0.24em;
+    margin: -0.1em -0.05em 0;
+    white-space: nowrap;
+  }
+  .word { display: inline-block; }
+  .ui-card {
+    position: absolute;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 34px;
+    box-shadow: var(--shadow-card);
+    transform-origin: 50% 50%;
+  }
+  .ui-card-dark {
+    position: absolute;
+    background: var(--surface-dark);
+    border: 2px solid var(--border-dark);
+    border-radius: 34px;
+    box-shadow: var(--shadow-dark);
+    transform-origin: 50% 50%;
+    color: var(--ink-dark);
+  }
+  .ambient-light {
+    position: absolute;
+    inset: -60px;
+    background:
+      radial-gradient(65% 45% at 10% 8%, rgba(16, 185, 129, 0.13), transparent 70%),
+      radial-gradient(55% 40% at 92% 16%, rgba(245, 158, 11, 0.10), transparent 68%),
+      radial-gradient(50% 40% at 50% 96%, rgba(13, 148, 136, 0.09), transparent 70%),
+      var(--bg);
+  }
+  .ambient-dark {
+    position: absolute;
+    inset: -60px;
+    background:
+      radial-gradient(65% 42% at 15% 12%, rgba(16, 185, 129, 0.22), transparent 68%),
+      radial-gradient(55% 45% at 88% 20%, rgba(20, 184, 166, 0.13), transparent 70%),
+      radial-gradient(55% 42% at 50% 96%, rgba(245, 158, 11, 0.08), transparent 70%),
+      var(--bg-dark);
+  }
+  .dot-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(82, 88, 102, 0.14) 1.5px, transparent 1.5px);
+    background-size: 36px 36px;
+  }
+  .dot-grid-dark {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.11) 1.5px, transparent 1.5px);
+    background-size: 36px 36px;
+  }
+  .task-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 22px 26px;
+    position: relative;
+    overflow: hidden;
+  }
+  .task-check {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 3px solid #cbd2d9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #fff;
+  }
+  .tag {
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 44px;
+    height: 44px;
+    pointer-events: none;
+    z-index: 40;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.24));
+  }
+  body.play { display: block; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="lib/motion.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="type.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

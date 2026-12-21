@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+
+# database
+/data/*.db
+/data/*.db-wal
+/data/*.db-shm
+
+# env
+.env
+.env.local
+.env.*.local
+
+# editor / local tooling
+/.freebuff/
+.DS_Store
+*.pem
+npm-debug.log*
+tsconfig.tsbuildinfo
+
+# regenerable reel intermediates (keep source scripts, assets, and final MP4)
+/videos/daymark-reel/audio/**/*.wav
+/videos/daymark-reel/audio/*.wav
+/videos/daymark-reel/audio/vo/*.mp3
+/videos/daymark-reel/review/sheets/*/
+/videos/daymark-reel/renders/9x16.mp4
+/videos/daymark-reel/renders/draft_*.mp4
