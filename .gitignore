@@ -31,3 +31,10 @@ tsconfig.tsbuildinfo
 /videos/daymark-reel/review/sheets/*/
 /videos/daymark-reel/renders/9x16.mp4
 /videos/daymark-reel/renders/draft_*.mp4
+/videos/daymark-reel-v2/audio/**/*.wav
+/videos/daymark-reel-v2/audio/*.wav
+/videos/daymark-reel-v2/audio/vo/*.mp3
+/videos/daymark-reel-v2/review/sheets/*/
+/videos/daymark-reel-v2/review/check_frames/
+/videos/daymark-reel-v2/renders/9x16.mp4
+/videos/daymark-reel-v2/renders/draft_*.mp4

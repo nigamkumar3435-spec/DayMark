@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daymark — POV Launch Reel v2</title>
+<link rel="icon" href="../assets/brand/daymark.svg" type="image/svg+xml">
+<style>
+  @font-face {
+    font-family: 'Display';
+    src: url(../assets/fonts/display.woff2) format('woff2');
+    font-weight: 100 900;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'UI';
+    src: url(../assets/fonts/ui.woff2) format('woff2');
+    font-weight: 100 900;
+    font-display: block;
+  }
+  :root {
+    --bg-dark: #07090d;
+    --bg-light: #f6f6f1;
+    --ink: #141619;
+    --ink-light: #f4f7fb;
+    --accent: #059669;
+    --accent-bright: #34d399;
+    --amber: #fbbf24;
+    --danger: #fb7185;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-dark);
+    transform-origin: 0 0;
+    font-family: 'UI', sans-serif;
+    color: var(--ink-light);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .scene { position: absolute; inset: 0; overflow: hidden; }
+  .abs { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .display {
+    font-family: 'Display', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.96;
+    white-space: nowrap;
+  }
+  .line {
+    position: absolute;
+    overflow: hidden;
+    padding: 0.1em 0.05em 0.24em;
+    margin: -0.1em -0.05em 0;
+    white-space: nowrap;
+  }
+  .word { display: inline-block; }
+  .bg-chaos {
+    position: absolute;
+    inset: -60px;
+    background:
+      radial-gradient(60% 42% at 22% 18%, rgba(244, 63, 94, 0.22), transparent 68%),
+      radial-gradient(50% 40% at 88% 72%, rgba(245, 158, 11, 0.14), transparent 70%),
+      #09070a;
+  }
+  .bg-cinema {
+    position: absolute;
+    inset: -60px;
+    background:
+      radial-gradient(62% 45% at 15% 10%, rgba(16, 185, 129, 0.25), transparent 66%),
+      radial-gradient(50% 42% at 90% 82%, rgba(13, 148, 136, 0.18), transparent 68%),
+      radial-gradient(45% 30% at 82% 18%, rgba(251, 191, 36, 0.08), transparent 65%),
+      var(--bg-dark);
+  }
+  .bg-paper {
+    position: absolute;
+    inset: -60px;
+    background:
+      radial-gradient(60% 44% at 12% 12%, rgba(16, 185, 129, 0.16), transparent 68%),
+      radial-gradient(52% 40% at 92% 18%, rgba(245, 158, 11, 0.12), transparent 68%),
+      radial-gradient(48% 36% at 50% 94%, rgba(13, 148, 136, 0.11), transparent 70%),
+      var(--bg-light);
+  }
+  .grid-dark {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .grid-light {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(82, 88, 102, 0.14) 1.5px, transparent 1.5px);
+    background-size: 32px 32px;
+  }
+  .chaos-card {
+    position: absolute;
+    background: #171219;
+    border: 2px solid rgba(244, 63, 94, 0.42);
+    border-radius: 26px;
+    padding: 26px 32px;
+    color: #fff1f2;
+    box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.78);
+    transform-origin: 50% 50%;
+  }
+  .glass-card {
+    position: absolute;
+    background: rgba(18, 22, 31, 0.92);
+    border: 2px solid #262e42;
+    border-radius: 34px;
+    box-shadow: 0 38px 86px -22px rgba(0, 0, 0, 0.8);
+    transform-origin: 50% 50%;
+  }
+  body.play { display: block; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="lib/motion.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="type.js"></script>
+<script src="film.js"></script>
+</body>
+</html>
